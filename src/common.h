@@ -12,4 +12,6 @@ void print_error(const char *msg);
 
 void log_pid(const char *tag, const char *msg);
 
+BOOL write_all(HANDLE h, const char *data, DWORD len);
+
 #endif

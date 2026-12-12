@@ -29,3 +29,16 @@ void log_pid(const char *tag, const char *msg) {
     fflush(stderr);
 }
 
+/* гарантированная запись всего буфера в дескриптор (канал или файл) */
+BOOL write_all(HANDLE h, const char *data, DWORD len) {
+    DWORD total = 0;
+    while (total < len) {
+        DWORD written = 0;
+        if (!WriteFile(h, data + total, len - total, &written, NULL) || written == 0) {
+            return FALSE;
+        }
+        total += written;
+    }
+    return TRUE;
+}
+
